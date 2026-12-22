@@ -67,8 +67,8 @@ struct SyntaxTree {
             return;
         }
         std::size_t child = nodes.size();
-        std::size_t token = nodes[nodes[active].children[first]].token;
-        nodes.push_back({rule, token, active, {}});
+        std::size_t firstToken = nodes[nodes[active].children[first]].token;
+        nodes.push_back({rule, firstToken, active, {}});
         auto& siblings = nodes[active].children;
         auto& children = nodes[child].children;
         children.assign(siblings.begin() + first, siblings.end());
