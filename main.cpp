@@ -16,7 +16,9 @@ struct Node {
     bool end;
 
     Node() {
-        for (int i = 0; i < 26; i++) next[i] = -1;
+        for (int i = 0; i < 26; i++) {
+            next[i] = -1;
+        }
         end = false;
     }
 };
