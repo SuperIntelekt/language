@@ -344,7 +344,9 @@ struct SemanticAnalyzer {
             if (it == labels.end()) error(id, "Метка «" + value(id) + "» не найдена.");
             next[jump] = it->second;
         }
-        if (resultType == "void") return;
+        if (resultType == "void") {
+            return;
+        }
         size_t body = nodes[function].children.back();
         std::vector<size_t> pending = {body};
         while (!pending.empty()) {
