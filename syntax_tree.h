@@ -69,14 +69,14 @@ struct SyntaxTree {
         std::size_t wrapperIndex = nodes.size();
         std::size_t firstToken = nodes[nodes[active].children[firstChildIndex]].token;
         nodes.push_back({rule, firstToken, active, {}});
-        auto& siblings = nodes[active].children;
+        auto& parentChildren = nodes[active].children;
         auto& children = nodes[wrapperIndex].children;
-        children.assign(siblings.begin() + firstChildIndex, siblings.end());
+        children.assign(parentChildren.begin() + firstChildIndex, parentChildren.end());
         for (std::size_t node : children) {
             nodes[node].parent = wrapperIndex;
         }
-        siblings.resize(firstChildIndex);
-        siblings.push_back(wrapperIndex);
+        parentChildren.resize(firstChildIndex);
+        parentChildren.push_back(wrapperIndex);
         active = wrapperIndex;
     }
 };
