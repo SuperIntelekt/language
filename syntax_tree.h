@@ -47,7 +47,9 @@ struct SyntaxTree {
     }
 
     void close() {
-        if (enabled) active = nodes[active].parent;
+        if (enabled) {
+            active = nodes[active].parent;
+        }
     }
 
     void rename(const char* rule) {
