@@ -62,20 +62,20 @@ struct SyntaxTree {
         return enabled ? nodes[active].children.size() : 0;
     }
 
-    void wrap(const char* rule, std::size_t first) {
+    void wrap(const char* rule, std::size_t firstChildIndex) {
         if (!enabled) {
             return;
         }
         std::size_t child = nodes.size();
-        std::size_t firstToken = nodes[nodes[active].children[first]].token;
+        std::size_t firstToken = nodes[nodes[active].children[firstChildIndex]].token;
         nodes.push_back({rule, firstToken, active, {}});
         auto& siblings = nodes[active].children;
         auto& children = nodes[child].children;
-        children.assign(siblings.begin() + first, siblings.end());
+        children.assign(siblings.begin() + firstChildIndex, siblings.end());
         for (std::size_t node : children) {
             nodes[node].parent = child;
         }
-        siblings.resize(first);
+        siblings.resize(firstChildIndex);
         siblings.push_back(child);
         active = child;
     }
