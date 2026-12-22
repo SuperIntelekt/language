@@ -31,7 +31,9 @@ struct SyntaxTree {
             return;
         }
         std::size_t child = nodes.size();
-        if (child != 0) nodes[active].children.push_back(child);
+        if (child != 0) {
+            nodes[active].children.push_back(child);
+        }
         nodes.push_back({rule, token, active, {}});
         active = child;
     }
