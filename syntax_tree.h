@@ -1,0 +1,81 @@
+#ifndef SYNTAX_TREE_H
+#define SYNTAX_TREE_H
+
+#include <cstddef>
+#include <string>
+#include <vector>
+
+struct Token {
+    std::string type, value;
+    int line, column;
+};
+
+struct SyntaxTree {
+    struct Node {
+        const char* rule;
+        std::size_t token, parent;
+        std::vector<std::size_t> children;
+    };
+
+    bool enabled;
+    std::size_t active;
+    std::vector<Node> nodes;
+
+    explicit SyntaxTree(bool enabled) : enabled(enabled), active(0) {}
+
+    void open(const char* rule, std::size_t token) {
+        if (!enabled) return;
+        std::size_t child = nodes.size();
+        if (child != 0) nodes[active].children.push_back(child);
+        nodes.push_back({rule, token, active, {}});
+        active = child;
+    }
+
+    void addToken(std::size_t token) {
+        if (!enabled) return;
+        nodes[active].children.push_back(nodes.size());
+        nodes.push_back({nullptr, token, active, {}});
+    }
+
+    void close() {
+        if (enabled) active = nodes[active].parent;
+    }
+
+    void rename(const char* rule) {
+        if (enabled) nodes[active].rule = rule;
+    }
+
+    std::size_t childCount() const {
+        return enabled ? nodes[active].children.size() : 0;
+    }
+
+    void wrap(const char* rule, std::size_t first) {
+        if (!enabled) return;
+        std::size_t child = nodes.size();
+        std::size_t token = nodes[nodes[active].children[first]].token;
+        nodes.push_back({rule, token, active, {}});
+        auto& siblings = nodes[active].children;
+        auto& children = nodes[child].children;
+        children.assign(siblings.begin() + first, siblings.end());
+        for (std::size_t node : children) nodes[node].parent = child;
+        siblings.resize(first);
+        siblings.push_back(child);
+        active = child;
+    }
+};
+
+struct TreeRule {
+    SyntaxTree& tree;
+    std::size_t parent;
+
+    TreeRule(SyntaxTree& tree, const char* rule, std::size_t token)
+        : tree(tree), parent(tree.active) {
+        tree.open(rule, token);
+    }
+
+    ~TreeRule() {
+        tree.active = parent;
+    }
+};
+
+#endif
