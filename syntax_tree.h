@@ -6,14 +6,17 @@
 #include <vector>
 
 struct Token {
-    std::string type, value;
-    int line, column;
+    std::string type;
+    std::string value;
+    int line;
+    int column;
 };
 
 struct SyntaxTree {
     struct Node {
         const char* rule;
-        std::size_t token, parent;
+        std::size_t token;
+        std::size_t parent;
         std::vector<std::size_t> children;
     };
 
@@ -24,7 +27,9 @@ struct SyntaxTree {
     explicit SyntaxTree(bool enabled) : enabled(enabled), active(0) {}
 
     void open(const char* rule, std::size_t token) {
-        if (!enabled) return;
+        if (!enabled) {
+            return;
+        }
         std::size_t child = nodes.size();
         if (child != 0) nodes[active].children.push_back(child);
         nodes.push_back({rule, token, active, {}});
@@ -32,7 +37,9 @@ struct SyntaxTree {
     }
 
     void addToken(std::size_t token) {
-        if (!enabled) return;
+        if (!enabled) {
+            return;
+        }
         nodes[active].children.push_back(nodes.size());
         nodes.push_back({nullptr, token, active, {}});
     }
@@ -50,7 +57,9 @@ struct SyntaxTree {
     }
 
     void wrap(const char* rule, std::size_t first) {
-        if (!enabled) return;
+        if (!enabled) {
+            return;
+        }
         std::size_t child = nodes.size();
         std::size_t token = nodes[nodes[active].children[first]].token;
         nodes.push_back({rule, token, active, {}});
