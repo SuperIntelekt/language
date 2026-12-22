@@ -1,0 +1,17 @@
+Сборка
+clang++ -std=c++11 main.cpp -o main
+
+Лексический анализ
+./main --lex < example.txt
+
+Полная проверка с выводом токенов
+./main < syntax-example.txt
+
+Проверка синтаксиса
+./main --syntax < syntax-example.txt
+
+Проверка синтаксиса и семантики
+./main --semantic < syntax-example.txt
+
+Синтаксическое дерево
+./main --tree < syntax-example.txt
