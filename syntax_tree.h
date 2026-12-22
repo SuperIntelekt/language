@@ -30,12 +30,12 @@ struct SyntaxTree {
         if (!enabled) {
             return;
         }
-        std::size_t child = nodes.size();
-        if (child != 0) {
-            nodes[active].children.push_back(child);
+        std::size_t nodeIndex = nodes.size();
+        if (nodeIndex != 0) {
+            nodes[active].children.push_back(nodeIndex);
         }
         nodes.push_back({rule, token, active, {}});
-        active = child;
+        active = nodeIndex;
     }
 
     void addToken(std::size_t token) {
