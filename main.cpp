@@ -31,16 +31,16 @@ struct Trie {
     }
 
     void add(string word) {
-        int v = 0;
+        int nodeIndex = 0;
         for (char c : word) {
             int k = c - 'a';
-            if (nodes[v].next[k] == -1) {
-                nodes[v].next[k] = nodes.size();
+            if (nodes[nodeIndex].next[k] == -1) {
+                nodes[nodeIndex].next[k] = nodes.size();
                 nodes.push_back(Node());
             }
-            v = nodes[v].next[k];
+            nodeIndex = nodes[nodeIndex].next[k];
         }
-        nodes[v].end = true;
+        nodes[nodeIndex].end = true;
     }
 
     bool contains(string word) const {
