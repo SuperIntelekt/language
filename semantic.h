@@ -357,7 +357,9 @@ struct SemanticAnalyzer {
             visited[node] = true;
             const auto& children = nodes[node].children;
             string kind = rule(node);
-            if (kind == "return") continue;
+            if (kind == "return") {
+                continue;
+            }
             if ((kind == "Блок" && children.size() > 2) || kind == "do") {
                 pending.push_back(children[1]);
             } else if (kind == "Условие") {
