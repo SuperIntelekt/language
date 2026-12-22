@@ -352,7 +352,9 @@ struct SemanticAnalyzer {
         while (!pending.empty()) {
             size_t node = pending.back();
             pending.pop_back();
-            if (!node) error(nodes[body].children.back(), "Функция может завершиться без return.");
+            if (!node) {
+                error(nodes[body].children.back(), "Функция может завершиться без return.");
+            }
             if (visited[node]) {
                 continue;
             }
