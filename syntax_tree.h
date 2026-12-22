@@ -72,7 +72,9 @@ struct SyntaxTree {
         auto& siblings = nodes[active].children;
         auto& children = nodes[child].children;
         children.assign(siblings.begin() + first, siblings.end());
-        for (std::size_t node : children) nodes[node].parent = child;
+        for (std::size_t node : children) {
+            nodes[node].parent = child;
+        }
         siblings.resize(first);
         siblings.push_back(child);
         active = child;
