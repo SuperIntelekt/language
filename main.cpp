@@ -44,18 +44,18 @@ struct Trie {
     }
 
     bool contains(string word) const {
-        int v = 0;
+        int nodeIndex = 0;
         for (char c : word) {
             if (c < 'a' || c > 'z') {
                 return false;
             }
             int k = c - 'a';
-            if (nodes[v].next[k] == -1) {
+            if (nodes[nodeIndex].next[k] == -1) {
                 return false;
             }
-            v = nodes[v].next[k];
+            nodeIndex = nodes[nodeIndex].next[k];
         }
-        return nodes[v].end;
+        return nodes[nodeIndex].end;
     }
 };
 
