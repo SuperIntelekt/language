@@ -60,13 +60,13 @@ struct SemanticAnalyzer {
     void collectFunctions() {
         for (size_t node : nodes[0].children) {
             if (rule(node) != "Функция") continue;
-            const auto& children = nodes[node].children;
-            const string& name = value(children[2]);
-            if (functions.count(name)) error(children[2], "Функция «" + name + "» уже объявлена.");
-            Function& function = functions[name];
-            function.result = value(children[1]);
-            for (size_t child : children) {
-                if (rule(child) == "Параметр") function.parameters.push_back(value(child));
+            const auto& functionChildren = nodes[node].children;
+            const string& functionName = value(functionChildren[2]);
+            if (functions.count(functionName)) error(functionChildren[2], "Функция «" + functionName + "» уже объявлена.");
+            Function& signature = functions[functionName];
+            signature.result = value(functionChildren[1]);
+            for (size_t child : functionChildren) {
+                if (rule(child) == "Параметр") signature.parameters.push_back(value(child));
             }
         }
     }
