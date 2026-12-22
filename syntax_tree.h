@@ -53,7 +53,9 @@ struct SyntaxTree {
     }
 
     void rename(const char* rule) {
-        if (enabled) nodes[active].rule = rule;
+        if (enabled) {
+            nodes[active].rule = rule;
+        }
     }
 
     std::size_t childCount() const {
