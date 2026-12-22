@@ -390,7 +390,9 @@ struct SemanticAnalyzer {
                 stack.push_back({step.node, true});
                 const auto& children = nodes[step.node].children;
                 for (auto it = children.rbegin(); it != children.rend(); it++) {
-                    if (nodes[*it].rule) stack.push_back({*it, false});
+                    if (nodes[*it].rule) {
+                        stack.push_back({*it, false});
+                    }
                 }
             }
         }
