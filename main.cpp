@@ -169,9 +169,12 @@ enum State { START, WORD, NUMBER, QUOTED, LINE_COMMENT, BLOCK_COMMENT };
 vector<Token> analyze(const string& code, const Trie& keywords) {
     State state = START;
     vector<Token> tokens;
-    size_t i = 0, commentStart = 0;
-    int line = 1, column = 1;
-    int tokenLine = 1, tokenColumn = 1;
+    size_t i = 0;
+    size_t commentStart = 0;
+    int line = 1;
+    int column = 1;
+    int tokenLine = 1;
+    int tokenColumn = 1;
 
     auto addToken = [&](const string& type, const string& value) {
         tokens.push_back({type, value, tokenLine, tokenColumn});
@@ -196,8 +199,10 @@ vector<Token> analyze(const string& code, const Trie& keywords) {
 
     string token;
     char quote = 0;
-    bool dot = false, badNumber = false;
-    bool escaped = false, badQuote = false;
+    bool dot = false;
+    bool badNumber = false;
+    bool escaped = false;
+    bool badQuote = false;
     int charCount = 0;
     const string operators = "+-*/%<>=!,";
     const string delimiters = "(){}[];:";
