@@ -86,7 +86,9 @@ string escapedValue(const string& value) {
 }
 
 void printToken(const Token& token) {
-    cout << token.line << '\t' << token.column << '\t' << token.type << '\t'
+    cout << token.line << '\t'
+         << token.column << '\t'
+         << token.type << '\t'
          << escapedValue(token.value) << '\n';
 }
 
